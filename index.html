@@ -28,6 +28,47 @@ summary:focus-visible{outline:3px solid #7042b5}
 @media(max-width:800px){.contact{display:grid}}
 @media(max-width:400px){.preview{padding:32px 3% 14px}.app{padding:4%}.lesson b{padding-right:6px}.lesson{gap:6px}nav{gap:12px}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+/* Studio finishes */
+@supports (background-clip:text){
+ h1 em,#about em,.contact em{
+  background:linear-gradient(110deg,#f8e5d6 3%,#e1cdff 46%,#b69af6 95%);
+  background-clip:text;color:transparent;padding-right:.09em;
+ }
+}
+.brand svg{filter:drop-shadow(0 0 9px #b188fc66)}
+.hero .button,.contact .button{
+ background:linear-gradient(115deg,#eee3ff,#cdb4ff);
+ box-shadow:inset 0 1px #ffffffb3,0 8px 32px #905bee38;
+}
+.hero .button:hover,.contact .button:hover{box-shadow:0 8px 32px #b88aff60}
+.button span{transition:transform .22s ease}
+.button:hover span{transform:translate(2px,-2px)}
+.hero .button:hover span{transform:translateY(3px)}
+.light{background:radial-gradient(ellipse at 90% 40%,#eae2f8,transparent 55%),#faf7f2}
+.preview{
+ background:radial-gradient(ellipse at 18% 90%,#ffe3d4,transparent 55%),
+ radial-gradient(ellipse at 88% 10%,#ac8fe6,transparent 66%),#dfd2fc;
+ box-shadow:inset 0 0 0 1px #ffffff80,0 22px 60px -28px #44217459;
+ padding-top:clamp(42px,5vw,68px);
+}
+.preview:before{top:4px;right:6%;text-shadow:0 0 12px #fff9}
+.app{border:1px solid white;background:#fcfafff2;box-shadow:0 12px 38px #492a7930}
+.app>strong{display:flex;align-items:center;gap:9px}
+.app>strong:before{
+ content:'';width:24px;height:24px;border-radius:50%;
+ background:radial-gradient(circle at 30% 26%,#e3e6ff,#9979ee 42%,#533594 85%);
+ box-shadow:0 2px 8px #7042b544;
+}
+.app details{border:1px solid #e8e2ef;border-radius:12px;background:white;margin-top:9px}
+.app details[open]{border-color:#cbb6f8;box-shadow:0 4px 14px #60319a0d}
+.lesson{margin:0;border-radius:11px}
+details[open] .lesson{border-radius:11px 11px 0 0}
+details:nth-of-type(2) b{border-color:#efae85}
+.notes{padding:4px 14px 16px}
+.notes strong:last-of-type:before{content:'✦ ';color:#8852da}
+.caption{margin-top:19px;color:#473562}
+@media(prefers-reduced-motion:reduce){.button,.button span{transition:none}}
 </style>
 </head>
 <body>
@@ -46,7 +87,7 @@ summary:focus-visible{outline:3px solid #7042b5}
 <div><div class="tag">Featured product</div><h2>HelloEarth</h2>
 <p>Open your calendar and pick up where each student left off. Nova, the built-in AI assistant, uses your student notes to help you plan the next lesson and prepare homework.</p>
 <a class="button" href="https://helloearth.co.za">Visit HelloEarth <span>↗</span></a></div>
-<div class="preview"><div class="app"><strong>◉ HelloEarth</strong><h3>Today’s lessons</h3><small class="hint">Choose a lesson to see a sample plan.</small>
+<div class="preview"><div class="app"><strong>HelloEarth</strong><h3>Today’s lessons</h3><small class="hint">Choose a lesson to see a sample plan.</small>
 <details name="schedule" open><summary class="lesson"><b>09:00</b><span>English for travel<small>Sofia · A2 · 50 min</small></span></summary>
 <div class="notes"><strong>Last lesson</strong>Sofia can ask for directions but misses the second turn.<strong>Nova’s suggested activity</strong>Give two directions in a row. Ask Sofia to trace the route on a map, then swap roles.</div></details>
 <details name="schedule"><summary class="lesson"><b>11:00</b><span>Job interview practice<small>Daniel · B1 · 50 min</small></span></summary>
@@ -79,6 +120,26 @@ function draw(){
  const R=mobile?w*.54:Math.min(w*.315,h*.62);
  ctx.translate(mobile?w*.5:w*.751,mobile?h-w*.36:h*.53);
  for(const [x,y,s] of [[-.62,-.43,12],[.53,-.61,7],[.68,.29,15],[-.32,.59,6],[-.79,.15,5]])star(x*R,y*R,s);
+ // Fine orbital paths behind the spiral, in the same tilted plane.
+ ctx.save();
+ ctx.rotate(-.46);
+ for(const [radius,tilt,angle] of [[1.04,.08,3.86],[1.14,-.08,.98]]){
+  ctx.save();
+  ctx.rotate(tilt);
+  ctx.beginPath();
+  ctx.ellipse(0,0,R*radius,R*radius*.52,0,0,Math.PI*2);
+  ctx.strokeStyle='rgba(221,202,255,.19)';
+  ctx.lineWidth=.8;
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(Math.cos(angle)*R*radius,Math.sin(angle)*R*radius*.52,mobile?2:3,0,Math.PI*2);
+  ctx.shadowColor='#e3bcff';
+  ctx.shadowBlur=10*d;
+  ctx.fillStyle='#ffe7d3';
+  ctx.fill();
+  ctx.restore();
+ }
+ ctx.restore();
  ctx.rotate(-.46);ctx.scale(1,.51);ctx.globalCompositeOperation='lighter';
  function halo(radius,color){
  const g=ctx.createRadialGradient(0,0,0,0,0,radius);
